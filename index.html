@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عبدالرحمن ستايل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16130f;--bone:#ece6dc;--card:#f6f2ea;--wine:#6e2230;--line:#d6cfc2;--mut:#6f685d}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,sans-serif;background:var(--bone);color:var(--ink);line-height:1.7}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bone);display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+.hbtns{display:flex;gap:8px}
+.hb{background:transparent;color:var(--bone);border:1px solid #5a534a;border-radius:20px;padding:4px 14px;font-size:14px}
+.hb b{background:var(--wine);color:#fff;border-radius:10px;padding:0 7px;margin-inline-start:4px}
+.hero{background:var(--ink);color:var(--bone);padding:44px 18px 40px}
+.hero h1{font-size:clamp(34px,9vw,60px);line-height:1.15;font-weight:800;max-width:14ch}
+.hero p{margin-top:12px;color:#b9b1a4;max-width:34ch}
+.hero a{display:inline-block;margin-top:20px;background:var(--bone);color:var(--ink);padding:10px 26px;border-radius:3px;font-weight:600;text-decoration:none}
+.info{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 18px;background:var(--wine);color:#f3e4e6;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 16px 6px}
+.tab{background:transparent;border:1px solid var(--ink);border-radius:20px;padding:4px 16px;white-space:nowrap}
+.tab.on{background:var(--ink);color:var(--bone)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:14px 16px 40px;max-width:1100px;margin:auto}
+.p{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.ph{aspect-ratio:4/5;background:#cfc7b8;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;color:var(--mut);font-size:14px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pb{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pn{font-weight:600;font-size:15px;line-height:1.4}
+.pr{color:var(--wine);font-weight:800}
+.sz{display:flex;gap:4px;flex-wrap:wrap}
+.sz button{background:transparent;border:1px solid var(--line);min-width:30px;height:28px;font-size:13px}
+.sz button.on{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.add{margin-top:auto;background:var(--ink);color:var(--bone);padding:8px;font-weight:600}
+.add:active{background:var(--wine)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:9}
+.ov.open{display:block}
+.sheet{position:absolute;bottom:0;inset-inline:0;max-height:88vh;overflow:auto;background:var(--card);padding:18px;border-radius:14px 14px 0 0;max-width:560px;margin:auto}
+.sheet h2{font-size:20px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:center}
+.q button{width:26px;height:26px;background:var(--ink);color:var(--bone)}
+.q span{display:inline-block;min-width:22px;text-align:center}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid var(--line);background:#fff;font:inherit}
+.go{width:100%;background:var(--wine);color:#fff;padding:12px;font-weight:800;margin-top:10px}
+.x{float:left;background:transparent;font-size:22px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.err{color:#a11;font-size:14px;min-height:20px}
+footer{background:var(--ink);color:#b9b1a4;text-align:center;padding:24px 16px;font-size:14px}
+footer a{color:var(--bone)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">عبدالرحمن ستايل</div>
+  <div class="hbtns">
+    <button class="hb" id="acc">دخول</button>
+    <button class="hb" id="cartBtn">السلة<b id="cnt">0</b></button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>لبس رجالي بيفرق في الإطلالة</h1>
+  <p>جاكيتات جلد وسويدي، هوديز وسويت بانتس بخامات مريحة وتفصيل شيك.</p>
+  <a href="#shop">تسوق الآن</a>
+</section>
+<div class="info"><span>الدفع عند الاستلام</span><span>التوصيل للقاهرة والإسكندرية</span><span>الشحن 100 جنيه</span></div>
+
+<div class="tabs" id="shop"></div>
+<main class="grid" id="grid"></main>
+
+<footer>
+  <p>تابعنا على <a href="https://www.tiktok.com/@abdozaki623" target="_blank" rel="noopener">تيك توك</a></p>
+  <p style="margin-top:6px">عبدالرحمن ستايل © 2026</p>
+</footer>
+
+<div class="ov" id="ovCart"><div class="sheet">
+  <button class="x" data-close aria-label="إغلاق">×</button>
+  <h2>سلة المشتريات</h2>
+  <div id="items"></div>
+  <div class="row"><span>الشحن</span><span>100 جنيه</span></div>
+  <div class="row"><b>الإجمالي</b><b id="tot">0</b></div>
+  <button class="go" id="checkout">إتمام الطلب عبر واتساب</button>
+  <p class="note">الدفع عند الاستلام. التوصيل للقاهرة والإسكندرية فقط.</p>
+</div></div>
+
+<div class="ov" id="ovAcc"><div class="sheet">
+  <button class="x" data-close aria-label="إغلاق">×</button>
+  <h2 id="accT">تسجيل الدخول</h2>
+  <div id="accBody"></div>
+</div></div>
+
+<div class="ov" id="ovOrd"><div class="sheet">
+  <button class="x" data-close aria-label="إغلاق">×</button>
+  <h2>بيانات التوصيل</h2>
+  <input id="oName" placeholder="الاسم">
+  <input id="oPhone" type="tel" placeholder="رقم الموبايل">
+  <select id="oCity"><option value="">اختر المدينة</option><option>القاهرة</option><option>الإسكندرية</option></select>
+  <input id="oAddr" placeholder="العنوان بالتفصيل">
+  <p class="err" id="oErr"></p>
+  <button class="go" id="send">إرسال الطلب على واتساب</button>
+</div></div>
+
+<script>
+/* ===== عدّل المنتجات هنا: الاسم، السعر بالجنيه، القسم، واسم ملف الصورة ===== */
+const PRODUCTS=[
+ {id:1,n:"جاكيت جلد أسود",p:1500,c:"جاكيتات",img:"img/1.jpg"},
+ {id:2,n:"جاكيت سويدي",p:1300,c:"جاكيتات",img:"img/2.jpg"},
+ {id:3,n:"جاكيت سويدي كلاسيك",p:1300,c:"جاكيتات",img:"img/3.jpg"},
+ {id:4,n:"جاكيت كوردروي منفوخ",p:1200,c:"جاكيتات",img:"img/4.jpg"},
+ {id:5,n:"جاكيت بقبعة",p:1100,c:"جاكيتات",img:"img/5.jpg"},
+ {id:6,n:"جاكيت نادي كرة قدم",p:950,c:"جاكيتات الأندية",img:"img/6.jpg"},
+ {id:7,n:"هودي مطبوع",p:700,c:"هوديز",img:"img/7.jpg"},
+ {id:8,n:"هودي مطبوع بتصميم مميز",p:750,c:"هوديز",img:"img/8.jpg"},
+ {id:9,n:"سويت بانتس",p:550,c:"سويت بانتس",img:"img/9.jpg"}
+];
+const SIZES=["M","L","XL","XXL"];
+const WA="201212850664",SHIP=100;
+const $=s=>document.querySelector(s);
+let cart=JSON.parse(localStorage.getItem("cart")||"[]");
+let cat="الكل", pick={};
+
+/* التبويبات والمنتجات */
+const cats=["الكل",...new Set(PRODUCTS.map(p=>p.c))];
+function tabs(){$("#shop").innerHTML=cats.map(c=>`<button class="tab ${c==cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function grid(){
+ $("#grid").innerHTML=PRODUCTS.filter(p=>cat=="الكل"||p.c==cat).map(p=>`
+ <article class="p"><div class="ph"><img src="${p.img}" alt="${p.n}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.n}'))"></div>
+ <div class="pb"><div class="pn">${p.n}</div><div class="pr">${p.p} جنيه</div>
+ <div class="sz">${SIZES.map(s=>`<button data-s="${s}" data-id="${p.id}" class="${pick[p.id]==s?"on":""}">${s}</button>`).join("")}</div>
+ <button class="add" data-add="${p.id}">أضف للسلة</button></div></article>`).join("")}
+$("#shop").onclick=e=>{const c=e.target.dataset.c;if(c){cat=c;tabs();grid()}};
+$("#grid").onclick=e=>{
+ const t=e.target;
+ if(t.dataset.s){pick[t.dataset.id]=t.dataset.s;grid()}
+ if(t.dataset.add){
+  const id=+t.dataset.add;
+  if(!pick[id]){t.textContent="اختر المقاس أولًا";setTimeout(()=>t.textContent="أضف للسلة",1200);return}
+  const k=cart.find(i=>i.id==id&&i.s==pick[id]);
+  k?k.q++:cart.push({id,s:pick[id],q:1});
+  save();t.textContent="تمت الإضافة";setTimeout(()=>t.textContent="أضف للسلة",900)}
+};
+
+/* السلة */
+const prod=id=>PRODUCTS.find(p=>p.id==id);
+const total=()=>cart.reduce((a,i)=>a+prod(i.id).p*i.q,0);
+function save(){localStorage.setItem("cart",JSON.stringify(cart));$("#cnt").textContent=cart.reduce((a,i)=>a+i.q,0);drawCart()}
+function drawCart(){
+ $("#items").innerHTML=cart.length?cart.map((i,x)=>`<div class="row"><span>${prod(i.id).n} (${i.s})<br><small>${prod(i.id).p*i.q} جنيه</small></span>
+ <span class="q"><button data-m="${x}">−</button><span>${i.q}</span><button data-pl="${x}">+</button></span></div>`).join(""):'<p class="note">السلة فاضية. اختر مقاسًا وأضف منتجًا.</p>';
+ $("#tot").textContent=cart.length?(total()+SHIP)+" جنيه":"0";
+}
+$("#items").onclick=e=>{
+ const d=e.target.dataset;
+ if(d.pl!==undefined)cart[d.pl].q++;
+ if(d.m!==undefined){cart[d.m].q--;if(cart[d.m].q<1)cart.splice(d.m,1)}
+ save()
+};
+
+/* النوافذ */
+const open=id=>$(id).classList.add("open");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".ov").classList.remove("open"));
+document.querySelectorAll(".ov").forEach(o=>o.onclick=e=>{if(e.target==o)o.classList.remove("open")});
+$("#cartBtn").onclick=()=>{drawCart();open("#ovCart")};
+
+/* الحساب (محفوظ على الجهاز) */
+const user=()=>JSON.parse(localStorage.getItem("user")||"null");
+function drawAcc(){
+ const u=user();
+ $("#acc").textContent=u?u.name.split(" ")[0]:"دخول";
+ if(u){$("#accT").textContent="حسابي";$("#accBody").innerHTML=`<p>${u.name}<br>${u.phone}</p><button class="go" id="out">تسجيل الخروج</button>`;
+  $("#out").onclick=()=>{localStorage.removeItem("user");drawAcc();$("#ovAcc").classList.remove("open")}}
+ else{$("#accT").textContent="تسجيل الدخول";$("#accBody").innerHTML=`<input id="aN" placeholder="الاسم"><input id="aP" type="tel" placeholder="رقم الموبايل"><p class="err" id="aE"></p><button class="go" id="in">دخول</button>`;
+  $("#in").onclick=()=>{const n=$("#aN").value.trim(),p=$("#aP").value.trim();
+   if(!n||!/^01\d{9}$/.test(p)){$("#aE").textContent="اكتب الاسم ورقم موبايل مصري من 11 رقم.";return}
+   localStorage.setItem("user",JSON.stringify({name:n,phone:p}));drawAcc();$("#ovAcc").classList.remove("open")}}
+}
+$("#acc").onclick=()=>open("#ovAcc");
+
+/* إتمام الطلب */
+$("#checkout").onclick=()=>{
+ if(!cart.length)return;
+ if(!user()){$("#ovCart").classList.remove("open");open("#ovAcc");return}
+ const u=user();$("#oName").value=u.name;$("#oPhone").value=u.phone;
+ $("#ovCart").classList.remove("open");open("#ovOrd")
+};
+$("#send").onclick=()=>{
+ const n=$("#oName").value.trim(),ph=$("#oPhone").value.trim(),c=$("#oCity").value,a=$("#oAddr").value.trim();
+ if(!n||!ph||!c||!a){$("#oErr").textContent="كمّل كل البيانات: الاسم والموبايل والمدينة والعنوان.";return}
+ const lines=cart.map(i=>`- ${prod(i.id).n} | مقاس ${i.s} | عدد ${i.q} | ${prod(i.id).p*i.q} جنيه`).join("\n");
+ const msg=`طلب جديد من عبدالرحمن ستايل\n\n${lines}\n\nالشحن: ${SHIP} جنيه\nالإجمالي: ${total()+SHIP} جنيه (الدفع عند الاستلام)\n\nالاسم: ${n}\nالموبايل: ${ph}\nالمدينة: ${c}\nالعنوان: ${a}`;
+ window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank");
+ cart=[];save();$("#ovOrd").classList.remove("open")
+};
+
+tabs();grid();drawAcc();save();
+</script>
+</body>
+</html>
